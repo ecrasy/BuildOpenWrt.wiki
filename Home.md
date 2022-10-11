@@ -45,6 +45,13 @@ GFW探测时拿到的和正常https 443结果是一样的
 **远离华人背景的供应商，搞不好什么时候他被统战，**  
 **你就被当猪仔卖掉了，你的信息也就完全暴露**  
 **这里我不做广告了(有需求的可以邮件我咨询哪些VPS好用)**  
+  拿到VPS的IP地址之后，选择预装Ubuntu 20.04系统  
+  使用ssh登录到VPS：  
+  1.1 关闭ssh的密码认证登录。  
+  1.2 开启ssh key认证登录。  
+  1.3 将端口22更改为其它不常用的端口。  
+  此番操作是为了防范恶意扫描和攻击。  
+  操作细节请自行搜索。  
 
 2. 购买域名（10美元以内）  
   [Name.com](https://www.name.com/domain/search)有很多on sale的域名，  
@@ -58,23 +65,34 @@ GFW探测时拿到的和正常https 443结果是一样的
   这里开始绑定之前购买的VPS的IP地址到域名上。  
   [Domain列表](https://www.name.com/account/domain)中可以看到已经购买的域名。  
   点击你的域名进入配置菜单，  
-  然后滑动到Domain Details列表，  
-  选择DNS列的Manage DNS Records。  
-  Host中填*，ANSWER中填IP地址，代表所有未匹配的子域名都会由DNS解析匹配到这个IP地址。  
-  Host中填www，ANSWER中填IP地址，代表www.ip.xx的域名会由DNS解析匹配到这个IP地址。  
-  Host中填子域名，比如subhello，ANSWER中填IP地址，代表subhello.ip.xx会由DNS解析匹配到这个IP地址。  
-  TTL默认即可，不清楚最多可以添加多少个记录，我测试添加了5个记录给3个VPS使用，完全OK。  
-  每次输入完成之后，点击ADD RECORD添加DNS解析记录。  
+  然后滑动到**Domain Details**列表，  
+  选择**DNS**列的**Manage DNS Records**。  
+  **Host**中填*，**ANSWER**中填IP地址，代表所有未匹配的子域名都会由DNS解析匹配到这个IP地址。  
+  **Host**中填www，**ANSWER**中填IP地址，代表www.ip.xx的域名会由DNS解析匹配到这个IP地址。  
+  **Host**中填子域名，比如subhello，**ANSWER**中填IP地址，代表subhello.ip.xx会由DNS解析匹配到这个IP地址。  
+  **TTL**默认即可，不清楚最多可以添加多少个记录，我测试添加了5个记录给3个VPS使用，完全OK。  
+  每次输入完成之后，点击**ADD RECORD**添加DNS解析记录。  
   最迟24小时之后生效，一般是几分钟就可以ping域名查看是否生效了。  
 
 4. 申请域名证书  
   在拥有了域名和IP地址之后，  
   就可以申请个人web站点的域名证书了。  
   这里使用个人建站广泛使用的letsencrypt来申请证书。  
-  下面开始命令操作：  
+  下面开始使用ssh登录到VPS进行命令操作。  
+
+  **安装证书申请工具：**  
   `apt install socat`  
   `bash <(curl https://get.acme.sh)`  
-  `ln -s /root/.acme.sh/acme.sh /usr/local/bin/acme.sh`
+  `ln -s /root/.acme.sh/acme.sh /usr/local/bin/acme.sh`  
+  `acme.sh --set-default-ca --server letsencrypt`  
+
+  **申请证书(需要80端口，请确保该端口没有被占用，如果nginx开了，记得关闭)：**  
+  -d 后面接你要申请证书的域名，  
+  一次可以为多个域名申请证书，  
+  但是建议一个VPS的IP申请一个域名证书即可，方便管理。  
+  这里必须确保域名是之前和IP绑定的VPS
+  `acme.sh --issue -d example.com -d www.example.com --standalone -k ec-256 --force`
+  
 5. 安装域名证书  
 6. VPS搭建nginx服务  
 7. 配置nginx  
