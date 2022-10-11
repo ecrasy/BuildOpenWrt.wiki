@@ -1,4 +1,5 @@
-# Welcome wiki about how to set up a vps for secure proxy
+# Welcome to my wiki 
+# About how to set up a vps for secure proxy
 
 ## 简述
 GFW越来越强大了  
