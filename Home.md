@@ -116,8 +116,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
   如果会自己编写开发web站点， 
   那请自行修改为你自己的web服务。  
   配置文件内容[nginx.conf](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/nginx.conf)  
-  其中这一段是负责正常访问的返回  
-  简单的将访问重定向到baidu页面  
+  **这一段是负责正常访问的返回，简单的将访问重定向到baidu页面：**  
   location / {  
       proxy_pass https://www.baidu.com/;  
       proxy_redirect off;  
@@ -134,7 +133,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
   }  
   实操中需要将example.com替换为VPS绑定的域名。  
   重定向的域名可以选择微博网易baidu或者bing之类的。  
-  这一段是将特殊访问转发给v2ray处理：  
+  **下面这一段是将特殊访问转发给v2ray处理：**  
   location /3d9a9a26-4966-11ed-afa8-5752d2b08905 {  
       proxy_redirect off;  
       proxy_pass http://127.0.0.1:8388;  
