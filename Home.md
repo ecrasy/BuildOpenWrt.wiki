@@ -1,5 +1,4 @@
-**Welcome to my wiki**  
-**About how to set up a vps for secure proxy**  
+**VPS 搭建TLS 443代理实现翻墙上网**  
 
 ## 简述
 GFW越来越强大了  
