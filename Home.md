@@ -111,11 +111,10 @@ GFW探测时拿到的和正常https 443结果是一样的。
   `apt install nginx`  
 
 ### 7. 配置nginx  
-  配置文件路径：/etc/nginx/nginx.conf  
   这里以镜像站转发访问baidu作为举例，  
   如果会自己编写开发web站点， 
   那请自行修改为你自己的web服务。  
-  配置文件内容[nginx.conf](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/nginx.conf)  
+  配置文件内容[/etc/nginx/nginx.conf](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/nginx.conf)  
   **这一段是负责正常访问的返回，简单的将访问重定向到baidu页面：**  
   location / {  
       proxy_pass https://www.baidu.com/;  
@@ -150,12 +149,14 @@ GFW探测时拿到的和正常https 443结果是一样的。
 
 ### 8. 安装v2ray（为了你的安全，请勿使用xray和其它不开源的工具） 
   `bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)`  
+  如果访问不了这个安装脚本，可以邮件我要一个。
 
 ### 9. 配置v2ray和passwall实现代理访问  
-  [config.json](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/config.json)  
+  配置文件[/usr/etc/local/v2ray/config.json](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/config.json)  
   "id": "e089144a-4968-11ed-a04c-2fd85d90a885" 是使用uuid命令生成的。  
   请使用uuid命令自行生成并且保密不要轻易泄露。  
-  "path": "/3d9a9a26-4966-11ed-afa8-5752d2b08905" 的值和nginx.conf的特殊路径一致。  
+  "path": "/3d9a9a26-4966-11ed-afa8-5752d2b08905" 的值和
+  [nginx.conf](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/nginx.conf)的转发路径值一致。  
 
 ### 10. 备注：  
   如果证书过期由于各种未知原因没有自动续  
