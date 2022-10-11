@@ -50,8 +50,14 @@ GFW探测时拿到的和正常https 443结果是一样的
   1.1 关闭ssh的密码认证登录。  
   1.2 开启ssh key认证登录。  
   1.3 将端口22更改为其它不常用的端口。  
+  1.4 安装v2ray：  
+  `bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)`  
+  1.5 更新系统  
+  `apt update && apt upgrade -y`  
+
   此番操作是为了防范恶意扫描和攻击。  
   操作细节请自行搜索。  
+  如果访问不了这个安装脚本，可以邮件我要一个。  
 
 2. 购买域名（10美元以内）  
   [Name.com](https://www.name.com/domain/search)有很多on sale的域名，  
@@ -90,9 +96,15 @@ GFW探测时拿到的和正常https 443结果是一样的
   -d 后面接你要申请证书的域名，  
   一次可以为多个域名申请证书，  
   但是建议一个VPS的IP申请一个域名证书即可，方便管理。  
-  这里必须确保域名是之前和IP绑定的VPS
-  `acme.sh --issue -d example.com -d www.example.com --standalone -k ec-256 --force`
-  
+  这里必须确保域名是已经和VPS的IP绑定了的。  
+  `acme.sh --issue -d example.com -d www.example.com --standalone -k ec-256 --force`  
+  稍等片刻等待证书下发。  
+
+  **安装证书：**  
+  `acme.sh --installcert -d example.com -d www.example.com --ecc --key-file /usr/local/etc/v2ray/server.key --fullchain-file /usr/local/etc/v2ray/server.crt`  
+  这里是将所有申请到的证书都安装至v2ray的配置文件目录。  
+  就像之前说的，一般只建议一个VPS域名申请一个证书，这里举例使用了2个证书。  
+
 5. 安装域名证书  
 6. VPS搭建nginx服务  
 7. 配置nginx  
