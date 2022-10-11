@@ -40,14 +40,41 @@ GFW探测时拿到的和正常https 443结果是一样的
 1. 购买VPS  
   VPS是搭建代理的基础，  
   购买海外的服务商提供的云服务，  
-  可以根据个人经济状况和宽带速度稳定性的进行选择。  
+  可以根据个人经济状况和宽带速度稳定性来进行选择。  
   需要注意的点是：  
-**远离华人背景的供应商，搞不好什么时候他被统战了，**  
-**你就被当猪仔卖掉了，你的信息也就完全暴露了**  
+**远离华人背景的供应商，搞不好什么时候他被统战，**  
+**你就被当猪仔卖掉了，你的信息也就完全暴露**  
 **这里我不做广告了(有需求的可以邮件我咨询哪些VPS好用)**  
+
 2. 购买域名（10美元以内）  
+  [Name.com](https://www.name.com/domain/search)有很多on sale的域名，  
+  有些甚至低到2美刀，不建议去搞免费域名。  
+  随机输入一些不起眼的名字，点击search，  
+  等待结果，可以看到很多打折的域名，  
+  选择心仪的域名添加到购物车然后买单。  
+
 3. DNS绑定IP和域名（无难度操作）  
+  第2部购买了域名之后，  
+  这里开始绑定之前购买的VPS的IP地址到域名上。  
+  [Domain列表](https://www.name.com/account/domain)中可以看到已经购买的域名。  
+  点击你的域名进入配置菜单，  
+  然后滑动到Domain Details列表，  
+  选择DNS列的Manage DNS Records。  
+  Host中填*，ANSWER中填IP地址，代表所有未匹配的子域名都会由DNS解析匹配到这个IP地址。  
+  Host中填www，ANSWER中填IP地址，代表www.ip.xx的域名会由DNS解析匹配到这个IP地址。  
+  Host中填子域名，比如subhello，ANSWER中填IP地址，代表subhello.ip.xx会由DNS解析匹配到这个IP地址。  
+  TTL默认即可，不清楚最多可以添加多少个记录，我测试添加了5个记录给3个VPS使用，完全OK。  
+  每次输入完成之后，点击ADD RECORD添加DNS解析记录。  
+  最迟24小时之后生效，一般是几分钟就可以ping域名查看是否生效了。  
+
 4. 申请域名证书  
+  在拥有了域名和IP地址之后，  
+  就可以申请个人web站点的域名证书了。  
+  这里使用个人建站广泛使用的letsencrypt来申请证书。  
+  下面开始命令操作：  
+  `apt install socat`  
+  `bash <(curl https://get.acme.sh)`  
+  `ln -s /root/.acme.sh/acme.sh /usr/local/bin/acme.sh`
 5. 安装域名证书  
 6. VPS搭建nginx服务  
 7. 配置nginx  
