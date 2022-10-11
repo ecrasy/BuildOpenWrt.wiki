@@ -54,7 +54,6 @@ GFW探测时拿到的和正常https 443结果是一样的
   `bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)`  
   1.5 更新系统  
   `apt update && apt upgrade -y`  
-
   此番操作是为了防范恶意扫描和攻击。  
   操作细节请自行搜索。  
   如果访问不了这个安装脚本，可以邮件我要一个。  
@@ -67,7 +66,7 @@ GFW探测时拿到的和正常https 443结果是一样的
   选择心仪的域名添加到购物车然后买单。  
 
 3. DNS绑定IP和域名（无难度操作）  
-  第2部购买了域名之后，  
+  第2步购买了域名之后，  
   这里开始绑定之前购买的VPS的IP地址到域名上。  
   [Domain列表](https://www.name.com/account/domain)中可以看到已经购买的域名。  
   点击你的域名进入配置菜单，  
@@ -85,13 +84,11 @@ GFW探测时拿到的和正常https 443结果是一样的
   就可以申请个人web站点的域名证书了。  
   这里使用个人建站广泛使用的letsencrypt来申请证书。  
   下面开始使用ssh登录到VPS进行命令操作。  
-
   **安装证书申请工具：**  
   `apt install socat`  
   `bash <(curl https://get.acme.sh)`  
   `ln -s /root/.acme.sh/acme.sh /usr/local/bin/acme.sh`  
   `acme.sh --set-default-ca --server letsencrypt`  
-
   **申请证书(需要80端口，请确保该端口没有被占用，如果nginx开了，记得关闭)：**  
   -d 后面接你要申请证书的域名，  
   一次可以为多个域名申请证书，  
@@ -105,8 +102,7 @@ GFW探测时拿到的和正常https 443结果是一样的
   `acme.sh --installcert -d example.com -d www.example.com --ecc --key-file /usr/local/etc/v2ray/server.key --fullchain-file /usr/local/etc/v2ray/server.crt`  
   这里是将所有申请到的证书都安装至v2ray的配置文件目录。  
   就像之前说的，一般只建议一个VPS域名申请一个证书。  
-  这里为了方便举例使用了2个证书。  
-  
+  这里为了方便举例使用了之前的2个域名证书的例子。  
   开启证书工具自动维护：  
   `acme.sh  --upgrade  --auto-upgrade`  
   
