@@ -111,7 +111,44 @@ GFW探测时拿到的和正常https 443结果是一样的
   `apt install nginx`  
 
 7. 配置nginx  
-  
+  配置文件路径：/etc/nginx/nginx.conf  
+  这里以镜像站转发访问baidu作为举例，  
+  如果会自己编写开发web站点， 
+  那请自行修改为你自己的web服务。  
+  配置文件内容[nginx.conf](https://github.com)  
+  其中这一段是负责正常访问的返回  
+  简单的将访问重定向到baidu页面  
+  location / {  
+      proxy_pass https://www.baidu.com/;  
+      proxy_redirect off;  
+      sub_filter_once off;  
+      sub_filter "baidu.com" "example.com";  
+      proxy_set_header Host "www.baidu.com";  
+      proxy_set_header Referer $http_referer;  
+      proxy_set_header X-Real-IP $remote_addr;  
+      proxy_set_header User-Agent $http_user_agent;  
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;  
+      proxy_set_header X-Forwarded-Proto https;  
+      proxy_set_header Accept-Encoding "";  
+      proxy_set_header Accept-Language "zh-CN";  
+  }  
+  实操中需要将example.com替换为VPS绑定的域名。  
+  重定向的域名可以选择微博网易baidu或者bing之类的。  
+  这一段是将特殊访问转发给v2ray处理：  
+  location /3d9a9a26-4966-11ed-afa8-5752d2b08905 {  
+      proxy_redirect off;  
+      proxy_pass http://127.0.0.1:8388;  
+      proxy_http_version 1.1;  
+      proxy_set_header Upgrade $http_upgrade;  
+      proxy_set_header Connection "upgrade";  
+      proxy_set_header Host $host;  
+      proxy_set_header X-Real-IP $remote_addr;  
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;  
+   }  
+   路径**3d9a9a26-4966-11ed-afa8-5752d2b08905**是用uuid命令生成的值。  
+   这个路径ID请使用uuid命令自行生成并且保密不要轻易泄露。  
+   最后一段是将80端口的http访问转为https返回。  
+
 8. 安装v2ray（为了你的安全，请勿使用xray和其它不开源的工具） 
 9. 配置v2ray和passwall实现代理访问  
 10. 备注：  
