@@ -36,7 +36,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
 
 ## 实操
 **下面开始实际操作，将会涉及：**  
-1. 购买VPS并搭建环境  
+### 1. 购买VPS并搭建环境  
   VPS是搭建代理的基础，  
   购买海外的服务商提供的云服务，  
   可以根据个人经济状况和宽带速度稳定性来进行选择。  
@@ -57,14 +57,14 @@ GFW探测时拿到的和正常https 443结果是一样的。
   操作细节请自行搜索。  
   如果访问不了这个安装脚本，可以邮件我要一个。  
 
-2. 购买域名（10美元以内）  
+### 2. 购买域名（10美元以内）  
   [Name.com](https://www.name.com/domain/search)有很多on sale的域名，  
   有些甚至低到2美刀，不建议去搞免费域名。  
   随机输入一些不起眼的名字，点击search，  
   等待结果，可以看到很多打折的域名，  
   选择心仪的域名添加到购物车然后买单。  
 
-3. DNS绑定IP和域名（无难度操作）  
+### 3. DNS绑定IP和域名（无难度操作）  
   第2步购买了域名之后，  
   这里开始绑定之前购买的VPS的IP地址到域名上。  
   [Domain列表](https://www.name.com/account/domain)中可以看到已经购买的域名。  
@@ -78,7 +78,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
   每次输入完成之后，点击**ADD RECORD**添加DNS解析记录。  
   最迟24小时之后生效，一般是几分钟就可以ping域名查看是否生效了。  
 
-4. 申请域名证书  
+### 4. 申请域名证书  
   在拥有了域名和IP地址之后，  
   就可以申请个人web站点的域名证书了。  
   这里使用个人建站广泛使用的letsencrypt来申请证书。  
@@ -96,7 +96,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
   `acme.sh --issue -d example.com -d www.example.com --standalone -k ec-256 --force`  
   稍等片刻等待证书下发。  
 
-5. 安装域名证书  
+### 5. 安装域名证书  
     **安装证书：**  
   `acme.sh --installcert -d example.com -d www.example.com --ecc --key-file /usr/local/etc/v2ray/server.key --fullchain-file /usr/local/etc/v2ray/server.crt`  
   这里是将所有申请到的证书都安装至v2ray的配置文件目录。  
@@ -105,11 +105,11 @@ GFW探测时拿到的和正常https 443结果是一样的。
   开启证书工具自动维护：  
   `acme.sh  --upgrade  --auto-upgrade`  
   
-6. VPS搭建nginx服务  
+### 6. VPS搭建nginx服务  
   安装nginx：  
   `apt install nginx`  
 
-7. 配置nginx  
+### 7. 配置nginx  
   配置文件路径：/etc/nginx/nginx.conf  
   这里以镜像站转发访问baidu作为举例，  
   如果会自己编写开发web站点， 
@@ -148,16 +148,16 @@ GFW探测时拿到的和正常https 443结果是一样的。
    这个路径ID请使用uuid命令自行生成并且保密不要轻易泄露。  
    最后一段是将80端口的http访问转为https返回。  
 
-8. 安装v2ray（为了你的安全，请勿使用xray和其它不开源的工具） 
+### 8. 安装v2ray（为了你的安全，请勿使用xray和其它不开源的工具） 
   `bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)`  
 
-9. 配置v2ray和passwall实现代理访问  
+### 9. 配置v2ray和passwall实现代理访问  
   [config.json](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/config.json)  
   "id": "e089144a-4968-11ed-a04c-2fd85d90a885" 是使用uuid命令生成的。  
   请使用uuid命令自行生成并且保密不要轻易泄露。  
   "path": "/3d9a9a26-4966-11ed-afa8-5752d2b08905" 的值和nginx.conf的特殊路径一致。  
 
-10. 备注：  
+### 10. 备注：  
   如果证书过期由于各种未知原因没有自动续  
   则手动续证书：  
   `systemctl stop nginx`  
@@ -166,17 +166,17 @@ GFW探测时拿到的和正常https 443结果是一样的。
   成功之后重启nginx即可  
   `systemctl restart nginx`  
 
-11. passwall配置  
+### 11. passwall配置  
   ![passwall节点](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/wiki.jpg)  
 
-12. 启动nginx和v2ray  
+### 12. 启动nginx和v2ray  
   `systemctl enable v2ray`  
   `systemctl enable nginx`  
   `systemctl start v2ray`  
   `systemctl start nginx`  
 
-13. 查看运行状态  
+### 13. 查看运行状态  
   `systemctl status v2ray`  
   `systemctl status nginx`  
 
-14. Enjoy
+### 14. Enjoy
