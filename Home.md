@@ -100,14 +100,29 @@ GFW探测时拿到的和正常https 443结果是一样的
   `acme.sh --issue -d example.com -d www.example.com --standalone -k ec-256 --force`  
   稍等片刻等待证书下发。  
 
-  **安装证书：**  
+5. 安装域名证书  
+    **安装证书：**  
   `acme.sh --installcert -d example.com -d www.example.com --ecc --key-file /usr/local/etc/v2ray/server.key --fullchain-file /usr/local/etc/v2ray/server.crt`  
   这里是将所有申请到的证书都安装至v2ray的配置文件目录。  
-  就像之前说的，一般只建议一个VPS域名申请一个证书，这里举例使用了2个证书。  
-
-5. 安装域名证书  
+  就像之前说的，一般只建议一个VPS域名申请一个证书。  
+  这里为了方便举例使用了2个证书。  
+  
+  开启证书工具自动维护：  
+  `acme.sh  --upgrade  --auto-upgrade`  
+  
 6. VPS搭建nginx服务  
+  安装nginx：  
+  `apt install nginx`  
+
 7. 配置nginx  
+  
 8. 安装v2ray（为了你的安全，请勿使用xray和其它不开源的工具） 
 9. 配置v2ray和passwall实现代理访问  
-  
+10. 备注：  
+  如果证书过期由于各种未知原因没有自动续  
+  则手动续证书：  
+  `systemctl stop nginx`  
+  `acme.sh --renew-all`  
+  因为续证书需要80端口，所以需要短暂关闭nginx  
+  成功之后重启nginx即可  
+  `systemctl restart nginx`  
