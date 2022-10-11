@@ -97,7 +97,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
   稍等片刻等待证书下发。  
 
 ### 5. 安装域名证书  
-    **安装证书：**  
+  安装证书：  
   `acme.sh --installcert -d example.com -d www.example.com --ecc --key-file /usr/local/etc/v2ray/server.key --fullchain-file /usr/local/etc/v2ray/server.crt`  
   这里是将所有申请到的证书都安装至v2ray的配置文件目录。  
   就像之前说的，一般只建议一个VPS域名申请一个证书。  
@@ -179,4 +179,5 @@ GFW探测时拿到的和正常https 443结果是一样的。
   `systemctl status v2ray`  
   `systemctl status nginx`  
 
-### 14. Enjoy
+### 14. Enjoy  
+  Have Fun.  
