@@ -115,7 +115,7 @@ GFW探测时拿到的和正常https 443结果是一样的
   这里以镜像站转发访问baidu作为举例，  
   如果会自己编写开发web站点， 
   那请自行修改为你自己的web服务。  
-  配置文件内容[nginx.conf](https://github.com)  
+  配置文件内容[nginx.conf](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/nginx.conf)  
   其中这一段是负责正常访问的返回  
   简单的将访问重定向到baidu页面  
   location / {  
@@ -150,7 +150,14 @@ GFW探测时拿到的和正常https 443结果是一样的
    最后一段是将80端口的http访问转为https返回。  
 
 8. 安装v2ray（为了你的安全，请勿使用xray和其它不开源的工具） 
+  `bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)`  
+
 9. 配置v2ray和passwall实现代理访问  
+  [config.json](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/config.json)  
+  "id": "e089144a-4968-11ed-a04c-2fd85d90a885" 是使用uuid命令生成的。  
+  请使用uuid命令自行生成并且保密不要轻易泄露。  
+  "path": "/3d9a9a26-4966-11ed-afa8-5752d2b08905" 的值和nginx.conf的特殊路径一致。  
+
 10. 备注：  
   如果证书过期由于各种未知原因没有自动续  
   则手动续证书：  
@@ -159,3 +166,6 @@ GFW探测时拿到的和正常https 443结果是一样的
   因为续证书需要80端口，所以需要短暂关闭nginx  
   成功之后重启nginx即可  
   `systemctl restart nginx`  
+
+11. passwall配置  
+  ![passwall节点](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/wiki.jpg)
