@@ -1,43 +1,42 @@
 **VPS 搭建TLS 443代理实现翻墙上网**  
 
 ## 简述
-GFW越来越强大了  
-很多代理模块  
-花样不管怎么变化  
-加密算法不管多么强大  
-最后都会被特征捕获而面临封禁  
+GFW越来越强大了，  
+很多代理模块，  
+花样不管怎么变化，  
+加密算法不管多么强大，  
+最后都会被特征捕获而面临封禁可能。  
 
-私认为目前最有效的伪装应该是TLS  
-使用443端口模仿web https访问  
-使得流量看起来和正常web https访问完全一致  
-GFW探测时拿到的和正常https 443结果是一样的  
+私认为目前最有效的伪装应该是TLS，  
+使用443端口模仿web https访问，  
+使得流量看起来和正常web https访问完全一致，  
+GFW探测时拿到的和正常https 443结果是一样的。  
 
 ## 原理
-1. VPS搭建 nginx 服务端，提供http和https访问应答
-2. VPS的 nginx服务端应答https后进行应答分流，普通请求返回web页面，特殊请求转发给后端例如v2ray进行处理
-3. 前端客户机器使用websocket封装请求，再交给https进行TLS封装，流量和普通web访问无任何差异
-4. 这样大大降低了前端和后端的运算负担，只有一个TLS加密，绝大部分平台CPU都有硬件加速，纳秒级别  
+1. VPS搭建 nginx 服务端，提供http和https访问应答。
+2. VPS的 nginx服务端应答https后进行应答分流，普通请求返回web页面，特殊请求转发给后端例如v2ray进行处理。
+3. 前端客户机器使用websocket封装请求，再交给https进行TLS封装，流量和普通web访问无任何差异。
+4. 这样大大降低了前端和后端的运算负担，只有一个TLS加密，绝大部分平台CPU都有硬件加速，纳秒级别，  
    不管后端使用什么做法，都不需要再额外进行加解密运算，只需要转发请求完成代理功能即可。  
 
 ## 备注
-虽然流量特征看起来是绕过了GFW探测  
-但是仍然可以通过社会工程学人为判断该IP站点是否可疑  
-因为如果你的客户机器一直访问一个IP地址  
-而那个IP地址仅仅提供一个简单web页面应答  
-或者Baidu之类的镜像地址转发  
-却产生了巨额的访问流量  
-那么这个IP地址就是可疑的  
-这就会带来被封禁的可能性  
-但是比起其它的加密代理方法  
-这个已经是天花板级别的了  
-如果这样子还不幸被封禁  
-那么其它的代理其实也很难幸免  
-解决办法是多备几个VPS吧  
-
+虽然流量特征看起来是绕过了GFW探测，  
+但是仍然可以通过社会工程学人为判断该IP站点是否可疑。  
+因为如果你的客户机器一直访问一个IP地址，  
+而那个IP地址仅仅提供一个简单web页面应答，  
+或者Baidu之类的镜像地址转发，  
+却产生了巨额的访问流量，  
+那么这个IP地址就是可疑的，  
+这就会带来被封禁的可能性。  
+但是比起其它的加密代理方法，  
+这个已经是天花板级别的了。  
+如果这样子还不幸被封禁，  
+那么其它的代理其实也很难幸免，  
+解决办法是多备几个VPS吧。  
 
 ## 实操
 **下面开始实际操作，将会涉及：**  
-1. 购买VPS  
+1. 购买VPS并搭建环境  
   VPS是搭建代理的基础，  
   购买海外的服务商提供的云服务，  
   可以根据个人经济状况和宽带速度稳定性来进行选择。  
@@ -168,4 +167,16 @@ GFW探测时拿到的和正常https 443结果是一样的
   `systemctl restart nginx`  
 
 11. passwall配置  
-  ![passwall节点](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/wiki.jpg)
+  ![passwall节点](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/wiki.jpg)  
+
+12. 启动nginx和v2ray  
+  `systemctl enable v2ray`  
+  `systemctl enable nginx`  
+  `systemctl start v2ray`  
+  `systemctl start nginx`  
+
+13. 查看运行状态  
+  `systemctl status v2ray`  
+  `systemctl status nginx`  
+
+14. Enjoy
