@@ -15,7 +15,7 @@ GFW探测时拿到的和正常https 443结果是一样的
 ## 原理
 1. nginx 服务端，提供http和https访问应答
 2. nginx 应答https分流，普通流量返回web页面，特殊路径流量转发给后端例如v2ray
-3. websocket封装请求，再交给https进行TLS封装，流量和普通web访问无任何差异
+3. 前端客户机器使用websocket封装请求，再交给https进行TLS封装，流量和普通web访问无任何差异
 
 ## 备注
 虽然流量特征看起来绕过了GFW探测  
