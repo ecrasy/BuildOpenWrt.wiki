@@ -40,10 +40,12 @@ GFW探测时拿到的和正常https 443结果是一样的。
   VPS是搭建代理的基础，  
   购买海外的服务商提供的云服务，  
   可以根据个人经济状况和宽带速度稳定性来进行选择。  
+  
   需要注意的点是：  
 **远离华人背景的供应商，搞不好什么时候他被统战，**  
 **你就被当猪仔卖掉了，你的信息也就完全暴露**  
-**这里我不做广告了(有需求的可以邮件我咨询哪些VPS好用)**  
+**这里我不做广告了(有需求的可以邮件我咨询哪些VPS好用)**    
+  
   拿到VPS的IP地址之后，选择预装Ubuntu 20.04系统  
   使用ssh登录到VPS：  
   1.1 关闭ssh的密码认证登录。  
@@ -53,7 +55,8 @@ GFW探测时拿到的和正常https 443结果是一样的。
   `bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)`  
   1.5 更新系统  
   `apt update && apt upgrade -y`  
-  此番操作是为了防范恶意扫描和攻击。  
+  
+  这些操作是为了防范恶意扫描和攻击。  
   操作细节请自行搜索。  
   如果访问不了这个安装脚本，可以邮件我要一个。  
 
@@ -68,6 +71,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
   第2步购买了域名之后，  
   这里开始绑定之前购买VPS的IP地址到域名上。  
   [Domain列表](https://www.name.com/account/domain)中可以看到已经购买的域名。  
+  
   点击你的域名进入配置菜单，  
   然后滑动到**Domain Details**列表，  
   选择**DNS**列的**Manage DNS Records**。  
@@ -75,6 +79,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
   **Host**中填www，**ANSWER**中填IP地址，代表www.ip.xx的域名会由DNS解析匹配到这个IP地址。  
   **Host**中填子域名，比如subhello，**ANSWER**中填IP地址，代表subhello.ip.xx会由DNS解析匹配到这个IP地址。  
   **TTL**默认即可。  
+  
   没有测试过最多可以添加多少个DNS记录，  
   我平常使用添加了5个DNS记录给3个VPS使用，  
   没有发现问题。  
@@ -86,11 +91,13 @@ GFW探测时拿到的和正常https 443结果是一样的。
   就可以申请个人web站点的域名证书了。  
   这里使用个人建站广泛使用的letsencrypt来申请证书。  
   下面开始使用ssh登录到VPS进行命令操作。  
+  
   **安装证书申请工具：**  
   `apt install socat`  
   `bash <(curl https://get.acme.sh)`  
   `ln -s /root/.acme.sh/acme.sh /usr/local/bin/acme.sh`  
   `acme.sh --set-default-ca --server letsencrypt`  
+  
   **申请证书(需要80端口，请确保该端口没有被占用，如果nginx开了，记得关闭)：**  
   -d 后面接你要申请证书的域名，  
   一次可以为多个域名申请证书，  
@@ -102,7 +109,8 @@ GFW探测时拿到的和正常https 443结果是一样的。
 ### 5. 安装域名证书  
   安装证书：  
   `acme.sh --installcert -d example.com -d www.example.com --ecc --key-file /usr/local/etc/v2ray/server.key --fullchain-file /usr/local/etc/v2ray/server.crt`  
-  这里是将所有申请到的证书都安装至v2ray的配置文件目录。  
+  将所有申请到的证书都安装至v2ray的配置文件目录。  
+  也可以是其它目录，但是要记下来后面要用到。  
   就像之前说的，一般只建议一个VPS域名申请一个证书。  
   这里为了方便举例使用了之前的2个域名证书的例子。  
   开启证书工具自动维护：  
@@ -117,6 +125,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
   如果会自己编写开发web站点， 
   那请自行修改为你自己的web服务。  
   配置文件内容：[/etc/nginx/nginx.conf](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/nginx.conf)  
+  
   **这一段是负责正常访问的返回，简单的将访问重定向到baidu页面：**  
   location / {  
       proxy_pass https://www.baidu.com/;  
@@ -134,6 +143,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
   }  
   实操中需要将example.com替换为VPS绑定的域名。  
   重定向的域名可以选择微博网易baidu或者bing之类的。  
+  
   **下面这一段是将特殊访问转发给v2ray处理：**  
   location /3d9a9a26-4966-11ed-afa8-5752d2b08905 {  
       proxy_redirect off;  
@@ -147,7 +157,9 @@ GFW探测时拿到的和正常https 443结果是一样的。
    }  
    路径**3d9a9a26-4966-11ed-afa8-5752d2b08905**是用uuid命令生成的值。  
    这个路径ID请使用uuid命令自行生成并且保密不要轻易泄露。  
-   最后一段是将80端口的http访问转为https返回。  
+  
+   最后一段不列出来了，  
+   那是将80端口的http访问转为https返回。  
 
 ### 8. 安装v2ray（为了你的安全，请勿使用xray和其它不开源的工具） 
   `bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)`  
