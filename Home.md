@@ -32,6 +32,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
 却产生了巨额的访问流量，  
 那么这个IP地址就是可疑的，  
 这就会带来被封禁的可能性。  
+  
 但是比起其它的加密代理方法，  
 这个已经是天花板级别的了。  
 如果这样子还不幸被封禁，  
@@ -80,8 +81,8 @@ GFW探测时拿到的和正常https 443结果是一样的。
   然后滑动到**Domain Details**列表，  
   选择**DNS**列的**Manage DNS Records**。  
   **Host**中填*，**ANSWER**中填IP地址，代表所有未匹配的子域名都会由DNS解析匹配到这个IP地址。  
-  **Host**中填www，**ANSWER**中填IP地址，代表www.ip.xx的域名会由DNS解析匹配到这个IP地址。  
-  **Host**中填子域名，比如subhello，**ANSWER**中填IP地址，代表subhello.ip.xx会由DNS解析匹配到这个IP地址。  
+  **Host**中填www，**ANSWER**中填IP地址，代表www.example.xx的域名会由DNS解析匹配到这个IP地址。  
+  **Host**中填子域名，比如subpath，**ANSWER**中填IP地址，代表subpath.example.xx会由DNS解析匹配到这个IP地址。  
   **TTL**默认即可。  
   
   没有测试过最多可以添加多少个DNS记录，  
