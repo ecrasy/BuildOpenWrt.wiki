@@ -108,7 +108,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
   但是建议一个VPS的IP申请一个域名证书即可，方便管理。  
   这里必须确保域名是已经和VPS的IP绑定了的。  
   `acme.sh --issue -d example.com -d www.example.com --standalone -k ec-256 --force`  
-  稍等片刻等待证书下发。  
+  稍等片刻，静候证书下发。  
 
 ### 5. 安装域名证书  
   安装证书：  
