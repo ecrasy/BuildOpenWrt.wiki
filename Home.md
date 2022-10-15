@@ -82,7 +82,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
   选择**DNS**列的**Manage DNS Records**。  
   **Host**中填*，**ANSWER**中填IP地址，代表所有未匹配的子域名都会由DNS解析匹配到这个IP地址。  
   **Host**中填www，**ANSWER**中填IP地址，代表www.example.xx的域名会由DNS解析匹配到这个IP地址。  
-  **Host**中填子域名，比如subpath，**ANSWER**中填IP地址，代表subpath.example.xx会由DNS解析匹配到这个IP地址。  
+  **Host**中填子域名，比如subdomain，**ANSWER**中填IP地址，代表subdomain.example.xx会由DNS解析匹配到这个IP地址。  
   **TTL**默认即可。  
   
   没有测试过最多可以添加多少个DNS记录，  
