@@ -75,7 +75,9 @@ GFW探测时拿到的和正常https 443结果是一样的。
   **Host**中填www，**ANSWER**中填IP地址，代表www.ip.xx的域名会由DNS解析匹配到这个IP地址。  
   **Host**中填子域名，比如subhello，**ANSWER**中填IP地址，代表subhello.ip.xx会由DNS解析匹配到这个IP地址。  
   **TTL**默认即可。  
-  不清楚最多可以添加多少个DNS记录，我测试添加了5个DNS记录给3个VPS使用，完全OK。  
+  没有测试过最多可以添加多少个DNS记录，  
+  我平常使用添加了5个DNS记录给3个VPS使用，  
+  没有发现问题。  
   每次输入完成之后，点击**ADD RECORD**添加DNS解析记录。  
   添加完成之后最迟24小时生效，一般是几分钟就可以ping域名查看是否生效了。  
 
