@@ -194,7 +194,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
   该命令会搜集所有访问的IP地址，  
   并按照访问的频繁度进行排序。  
 
-2. 在/etc/nginx/目录新建文件  
+2. 在/etc/nginx/目录创建配置文件  
   > cd /etc/nginx  
   touch deny_ip.conf  
   vi deny_ip.conf  
@@ -206,8 +206,9 @@ deny 66.249.79.93;
 deny 66.249.79.91;  
 deny 66.249.79.89;  
   
-3. 配置nginx
-  然后打开nginx.conf文件，  
+3. 配置nginx  
+
+打开nginx.conf文件，  
   > vi nginx.conf  
 
   在location / 的section中添加：  
