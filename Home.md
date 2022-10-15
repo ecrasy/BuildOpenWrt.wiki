@@ -182,3 +182,40 @@ GFW探测时拿到的和正常https 443结果是一样的。
 
 ### 14. Enjoy  
   Have Fun.  
+
+## 后记
+开启web服务后，  
+有很多爬虫或者二逼的访问攻击，  
+可以配置一下把这些IP的访问禁止掉。  
+
+1. 查看哪些IP访问我们的VPS  
+  > awk '{print $1}' /var/log/nginx/access.log |sort |uniq -c|sort -n | less  
+
+  该命令会搜集所有访问的IP地址，  
+  并按照访问的频繁度进行排序。  
+
+2. 在/etc/nginx/目录新建文件  
+  > cd /etc/nginx  
+  touch deny_ip.conf  
+  vi deny_ip.conf  
+
+  将前几名频繁访问VPS的IP添加到deny_ip.conf文件。  
+  添加格式如下：  
+  > deny 66.249.79.248;  
+deny 66.249.79.93;  
+deny 66.249.79.91;  
+deny 66.249.79.89;  
+  
+3. 配置nginx
+  然后打开nginx.conf文件，  
+  > vi nginx.conf  
+
+  在location / 的section中添加：  
+  > include deny_ip.conf;   
+
+  使用命令测试：  
+  > nginx -t  
+
+  测试通过之后reload并重启服务即可：  
+  > systemctl reload nginx  
+  systemctl restart nginx  
