@@ -239,3 +239,31 @@ deny 66.249.79.89;
   测试通过之后reload并重启服务即可：  
   > systemctl reload nginx  
   systemctl restart nginx  
+  
+## 后记2 防火墙  
+开启防火墙保护我们的VPS  
+  
+`$ apt-get install ufw`  
+  
+默认放行所有出去的端口  
+默认拒绝所有进来的端口  
+`$ ufw default allow outgoing`  
+`$ ufw default deny incoming`  
+  
+enable ssh with port 21221  
+`$ ufw allow 21221/tcp`  
+  
+enable nginx service  
+`$ ufw allow 'Nginx HTTP'`  
+`$ ufw allow 'Nginx HTTPS'`  
+  
+enable ufw  
+`$ ufw enable`  
+`$ systemctl enable ufw`  
+
+查找Nginx服务的防火墙规则的配置信息  
+`$ ufw app info 'Nginx Full'`  
+
+查看防火墙的状态  
+`$ ufw status numbered`   
+
