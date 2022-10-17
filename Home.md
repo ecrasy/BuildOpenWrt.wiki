@@ -208,7 +208,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
 可以配置一下把这些IP的访问禁止掉。  
 
 1. 查看哪些IP访问我们的VPS  
-  > awk '{print $1}' /var/log/nginx/access.log |sort |uniq -c|sort -n | less  
+  > awk '{print $1}' /var/log/nginx/access.log |sort |uniq -c|sort -n -r
 
   该命令会搜集所有访问的IP地址，  
   并按照访问的频繁度进行排序。  
