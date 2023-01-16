@@ -57,9 +57,14 @@ GFW探测时拿到的和正常https 443结果是一样的。
   1.2 开启ssh key认证登录。  
   1.3 将端口22更改为其它不常用的端口。  
   1.4 安装v2ray：  
-  `bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)`  
+  ```
+  bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)  
+  ```  
+
   1.5 更新系统  
-  `apt update && apt upgrade -y`  
+  ```
+  apt update && apt upgrade -y  
+  ```  
   
   这些操作是为了防范恶意扫描和攻击。  
   操作细节请自行搜索。  
@@ -98,32 +103,42 @@ GFW探测时拿到的和正常https 443结果是一样的。
   下面开始使用ssh登录到VPS进行命令操作。  
   
   **安装证书申请工具：**  
-  `apt install socat`  
-  `bash <(curl https://get.acme.sh)`  
-  `ln -s /root/.acme.sh/acme.sh /usr/local/bin/acme.sh`  
-  `acme.sh --set-default-ca --server letsencrypt`  
-  
+  ```
+  apt install socat  
+  bash <(curl https://get.acme.sh)  
+  ln -s /root/.acme.sh/acme.sh /usr/local/bin/acme.sh  
+  acme.sh --set-default-ca --server letsencrypt  
+  ```  
+
   **申请证书(需要80端口，请确保该端口没有被占用，如果nginx开了，记得关闭)：**  
   -d 后面接你要申请证书的域名，  
   一次可以为多个域名申请证书，  
   但是建议一个VPS的IP申请一个域名证书即可，方便管理。  
   这里必须确保域名是已经和VPS的IP绑定了的。  
-  `acme.sh --issue -d example.com -d www.example.com --standalone -k ec-256 --force`  
+  ```
+  acme.sh --issue -d example.com -d www.example.com --standalone -k ec-256 --force  
+  ```  
   稍等片刻，静候证书下发。  
 
 ### 5. 安装域名证书  
   安装证书：  
-  `acme.sh --installcert -d example.com -d www.example.com --ecc --key-file /usr/local/etc/v2ray/server.key --fullchain-file /usr/local/etc/v2ray/server.crt`  
+  ```
+  acme.sh --installcert -d example.com -d www.example.com --ecc --key-file /usr/local/etc/v2ray/server.key --fullchain-file /usr/local/etc/v2ray/server.crt  
+  ```  
   将所有申请到的证书都安装至v2ray的配置文件目录。  
   也可以是其它目录，但是要记下来后面要用到。  
   就像之前说的，一般只建议一个VPS域名申请一个证书。  
   这里为了方便举例使用了之前的2个域名证书的例子。  
   开启证书工具自动维护：  
-  `acme.sh  --upgrade  --auto-upgrade`  
+  ```
+  acme.sh  --upgrade  --auto-upgrade  
+  ```  
   
 ### 6. VPS搭建nginx服务  
   安装nginx：  
-  `apt install nginx`  
+  ```
+  apt install nginx  
+  ```  
 
 ### 7. 配置nginx  
   这里以镜像站转发访问baidu作为举例，  
@@ -132,6 +147,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
   配置文件内容：[/etc/nginx/nginx.conf](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/nginx.conf)  
   
   **这一段是负责正常访问的返回，简单的将访问重定向到baidu页面：**  
+  ```
   location / {  
       proxy_pass https://www.baidu.com/;  
       proxy_redirect off;  
@@ -146,10 +162,12 @@ GFW探测时拿到的和正常https 443结果是一样的。
       proxy_set_header Accept-Encoding "";  
       proxy_set_header Accept-Language "zh-CN";  
   }  
+  ```
   实操中需要将example.com替换为VPS绑定的域名。  
   重定向的域名可以选择微博网易baidu或者bing之类的。  
   
   **下面这一段是将特殊访问转发给v2ray处理：**  
+  ```
   location /3d9a9a26-4966-11ed-afa8-5752d2b08905 {  
       proxy_redirect off;  
       proxy_pass http://127.0.0.1:8388;  
@@ -160,6 +178,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
       proxy_set_header X-Real-IP $remote_addr;  
       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;  
    }  
+  ```
    路径**3d9a9a26-4966-11ed-afa8-5752d2b08905**是用uuid命令生成的值。  
    这个路径ID请使用uuid命令自行生成并且保密不要轻易泄露。  
   
@@ -167,7 +186,9 @@ GFW探测时拿到的和正常https 443结果是一样的。
    那是将80端口的http访问转为https返回。  
 
 ### 8. 安装v2ray（为了你的安全，请勿使用xray和其它不开源的工具） 
-  `bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)`  
+  ```
+  bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)  
+  ```  
   如果访问不了这个安装脚本，可以发邮件给我要一个。
 
 ### 9. 配置v2ray和passwall实现代理访问  
@@ -180,24 +201,32 @@ GFW探测时拿到的和正常https 443结果是一样的。
 ### 10. 备注：  
   如果证书过期由于各种未知原因没有自动续  
   则手动续证书：  
-  `systemctl stop nginx`  
-  `acme.sh --renew-all`  
+  ```
+  systemctl stop nginx  
+  acme.sh --renew-all  
+  ```  
   因为续证书需要80端口，所以需要短暂关闭nginx  
   成功之后重启nginx即可  
-  `systemctl restart nginx`  
+  ```
+  systemctl restart nginx  
+  ```  
 
 ### 11. passwall配置  
   ![passwall节点](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/wiki.jpg)  
 
 ### 12. 启动nginx和v2ray  
-  `systemctl enable v2ray`  
-  `systemctl enable nginx`  
-  `systemctl start v2ray`  
-  `systemctl start nginx`  
+  ```
+  systemctl enable v2ray  
+  systemctl enable nginx  
+  systemctl start v2ray  
+  systemctl start nginx  
+  ```  
 
 ### 13. 查看运行状态  
-  `systemctl status v2ray`  
-  `systemctl status nginx`  
+  ```
+  systemctl status v2ray  
+  systemctl status nginx  
+  ```  
 
 ### 14. Enjoy  
   Have Fun.  
@@ -208,62 +237,90 @@ GFW探测时拿到的和正常https 443结果是一样的。
 可以配置一下把这些IP的访问禁止掉。  
 
 1. 查看哪些IP访问我们的VPS  
-  > awk '{print $1}' /var/log/nginx/access.log |sort |uniq -c|sort -n -r
+  ```
+  awk '{print $1}' /var/log/nginx/access.log |sort |uniq -c|sort -n -r  
+  ```
 
   该命令会搜集所有访问的IP地址，  
   并按照访问的频繁度进行排序。  
 
 2. 在/etc/nginx/目录创建配置文件  
-  > cd /etc/nginx  
+  ```  
+  cd /etc/nginx  
   touch deny_ip.conf  
   vi deny_ip.conf  
+  ```  
 
   将前几名频繁访问VPS的IP添加到deny_ip.conf文件。  
   添加格式如下：  
-  > deny 66.249.79.248;  
-deny 66.249.79.93;  
-deny 66.249.79.91;  
-deny 66.249.79.89;  
-  
+  ```  
+  deny 66.249.79.248;  
+  deny 66.249.79.93;  
+  deny 66.249.79.91;  
+  deny 66.249.79.89;  
+  ```  
+
 3. 配置nginx  
 
 打开nginx.conf文件，  
-  > vi nginx.conf  
+  ```
+  vi nginx.conf  
+  ```  
 
   在location / 的section中添加：  
-  > include deny_ip.conf;   
+  ```
+  include deny_ip.conf;  
+  ```   
 
   使用命令测试：  
-  > nginx -t  
+  ```
+  nginx -t
+  ```  
 
   测试通过之后reload并重启服务即可：  
-  > systemctl reload nginx  
+  ```  
+  systemctl reload nginx  
   systemctl restart nginx  
-  
+  ```  
+
 ## 后记2 防火墙  
 开启防火墙保护我们的VPS  
   
-`$ apt-get install ufw`  
+  ```
+  apt-get install ufw  
+  ```  
   
 默认放行所有出去的端口  
 默认拒绝所有进来的端口  
-`$ ufw default allow outgoing`  
-`$ ufw default deny incoming`  
-  
+  ```
+  ufw default allow outgoing  
+  ufw default deny incoming  
+  ```  
+
 enable ssh with port 21221  
-`$ ufw allow 21221/tcp`  
+  ```
+  ufw allow 21221/tcp  
+  ```  
   
 enable nginx service  
-`$ ufw allow 'Nginx HTTP'`  
-`$ ufw allow 'Nginx HTTPS'`  
+  ```
+  ufw allow 'Nginx HTTP'  
+  ufw allow 'Nginx HTTPS'
+  ```  
   
 enable ufw  
-`$ ufw enable`  
-`$ systemctl enable ufw`  
+  ```
+  ufw enable  
+  systemctl enable ufw  
+  ```  
 
 查找Nginx服务的防火墙规则的配置信息  
-`$ ufw app info 'Nginx Full'`  
+  ```
+  ufw app info 'Nginx Full'
+  ```  
 
 查看防火墙的状态  
-`$ ufw status numbered`   
+  ```
+  ufw status numbered
+  ```   
 
