@@ -298,17 +298,20 @@ GFW探测时拿到的和正常https 443结果是一样的。
   ```  
 
 enable ssh with port 21221  
+放行ssh通过端口21221访问VPS
   ```
   ufw allow 21221/tcp  
   ```  
   
 enable nginx service  
+放行nginx的http和https服务端口
   ```
   ufw allow 'Nginx HTTP'  
   ufw allow 'Nginx HTTPS'
   ```  
   
 enable ufw  
+启用防火墙
   ```
   ufw enable  
   systemctl enable ufw  
