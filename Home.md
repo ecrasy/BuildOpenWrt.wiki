@@ -192,7 +192,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
   如果访问不了这个安装脚本，可以发邮件给我要一个。
 
 ### 9. 配置v2ray和passwall实现代理访问  
-  配置文件：[/usr/etc/local/v2ray/config.json](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/config.json)  
+  配置文件：[/usr/local/etc/v2ray/config.json](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/config.json)  
   "id": "e089144a-4968-11ed-a04c-2fd85d90a885" 是使用uuid命令生成的。  
   请使用uuid命令自行生成并且保密不要轻易泄露。  
   "path": "/3d9a9a26-4966-11ed-afa8-5752d2b08905" 的值和
