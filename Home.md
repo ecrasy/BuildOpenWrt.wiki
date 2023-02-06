@@ -269,7 +269,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
   vi nginx.conf  
   ```  
 
-  在location / 的section中添加：  
+  把下面代码前面的注释去掉即可：  
   ```
   include deny_ip.conf;  
   ```   
