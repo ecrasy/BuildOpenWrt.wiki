@@ -198,7 +198,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
   "id": "e089144a-4968-11ed-a04c-2fd85d90a885" 是使用uuid命令生成的。  
   请使用uuid命令自行生成并且保密不要轻易泄露。  
   "path": "/3d9a9a26-4966-11ed-afa8-5752d2b08905" 的值和
-  [nginx.conf](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/nginx.conf)的转发路径值一致。  
+  [/etc/nginx/nginx.conf](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/nginx.conf)的转发路径值一致。  
 
 ### 10. 备注：  
   如果证书过期由于各种未知原因没有自动续  
@@ -264,7 +264,7 @@ GFW探测时拿到的和正常https 443结果是一样的。
 
 3. 配置nginx  
 
-打开nginx.conf文件，  
+打开[/etc/nginx/nginx.conf](https://github.com/ecrasy/BuildOpenwrt/blob/main/wiki/nginx.conf)文件，  
   ```
   vi nginx.conf  
   ```  
